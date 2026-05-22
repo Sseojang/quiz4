@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9~11주차 알고리즘 예상문제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f1e8;--surf:#fffaf0;--surf2:#f0ebe0;--bord:#d8cfbd;
+  --text:#20201d;--muted:#6e6a60;--accent:#1d6b5f;--acc2:#2a8a7a;
+  --ok:#1c6b3e;--ok-bg:#d8eadc;
+  --no:#a33d2d;--no-bg:#f4d8d2;
+  --sel-bg:#d7ece8;--sel-bord:#1d6b5f;
+  --hint-bg:#fff1c9;--hint-bord:#b7892d;
+  --r:12px;--rs:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:
+    linear-gradient(90deg, rgba(32,32,29,.04) 1px, transparent 1px),
+    linear-gradient(rgba(32,32,29,.035) 1px, transparent 1px),
+    var(--bg);
+  background-size:28px 28px;
+  color:var(--text);min-height:100vh;line-height:1.8;font-size:15px}
+
+#app{max-width:800px;margin:0 auto;padding:2rem 1.25rem 6rem}
+
+.hdr{text-align:center;padding:2.5rem 0 2rem;border-bottom:1px solid var(--bord);margin-bottom:2rem}
+.hdr-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:600;
+  color:var(--acc2);background:rgba(29,107,95,.12);border:1px solid rgba(29,107,95,.3);
+  padding:.3rem .8rem;border-radius:99px;letter-spacing:.05em;margin-bottom:.9rem}
+.hdr h1{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:600;color:var(--text);margin-bottom:.4rem}
+.hdr p{font-size:.875rem;color:var(--muted)}
+
+.tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{flex:1;min-width:80px;padding:.65rem .5rem;background:var(--surf);border:1px solid var(--bord);
+  border-radius:var(--rs);font-size:.85rem;font-weight:500;color:var(--muted);cursor:pointer;
+  text-align:center;transition:all .18s;font-family:'Noto Sans KR',sans-serif}
+.tab:hover{border-color:var(--accent);color:var(--acc2)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fffaf0;font-weight:700}
+
+.prog-area{background:var(--surf);border:1px solid var(--bord);border-radius:var(--r);
+  padding:1.1rem 1.25rem;margin-bottom:1.25rem}
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.prog-title{font-size:.8rem;color:var(--muted)}
+.prog-stats{display:flex;gap:.75rem;font-family:'JetBrains Mono',monospace;font-size:.8rem}
+.stat-ok{color:var(--ok)} .stat-no{color:var(--no)} .stat-sel{color:var(--acc2)}
+.prog-bar{height:5px;background:var(--surf2);border-radius:99px;overflow:hidden;margin-bottom:.85rem}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--acc2));
+  border-radius:99px;transition:width .35s ease}
+.q-dots{display:flex;gap:.3rem;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--bord);background:var(--surf2);
+  cursor:pointer;font-size:.65rem;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);transition:all .15s;font-family:'JetBrains Mono',monospace;font-weight:600}
+.dot:hover{border-color:var(--acc2);color:var(--acc2)}
+.dot.cur{border-color:var(--acc2);background:rgba(29,107,95,.15);color:var(--acc2)}
+.dot.sel{border-color:var(--accent);background:var(--sel-bg);color:var(--acc2)}
+.dot.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.dot.no{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+
+.q-card{background:var(--surf);border:1px solid var(--bord);border-radius:var(--r);
+  padding:1.75rem;margin-bottom:1rem}
+.q-meta{display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.q-num{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;
+  background:var(--accent);color:#fffaf0;padding:.3rem .7rem;border-radius:var(--rs)}
+.q-topic{font-size:.78rem;color:var(--acc2);background:rgba(29,107,95,.12);
+  padding:.25rem .65rem;border-radius:var(--rs);border:1px solid rgba(29,107,95,.25)}
+.diff{font-size:.78rem;padding:.22rem .6rem;border-radius:99px;font-weight:600;letter-spacing:.02em}
+.diff-1{background:rgba(28,107,62,.1);color:var(--ok);border:1px solid rgba(28,107,62,.25)}
+.diff-2{background:rgba(183,137,45,.1);color:#b7892d;border:1px solid rgba(183,137,45,.25)}
+.diff-3{background:rgba(163,61,45,.1);color:var(--no);border:1px solid rgba(163,61,45,.25)}
+.q-body{font-size:.95rem;color:var(--text);margin-bottom:1.4rem;line-height:1.85}
+.q-body table{border-collapse:collapse;margin:.75rem 0;font-size:.875rem}
+.q-body th,.q-body td{border:1px solid var(--bord);padding:.4rem .9rem}
+.q-body th{background:var(--surf2);color:var(--acc2);font-weight:600;text-align:center}
+.q-body td:not(:first-child){text-align:right;font-family:'JetBrains Mono',monospace}
+.q-body td:first-child{font-family:'JetBrains Mono',monospace;font-weight:600}
+.q-body code{font-family:'JetBrains Mono',monospace;font-size:.875em;background:var(--surf2);
+  padding:.15em .4em;border-radius:4px;color:var(--acc2)}
+.q-body pre{background:var(--surf2);border:1px solid var(--bord);border-radius:var(--rs);
+  padding:.9rem 1.1rem;font-family:'JetBrains Mono',monospace;font-size:.83rem;
+  color:var(--acc2);overflow-x:auto;margin:.65rem 0;line-height:1.6}
+.q-body strong{color:var(--text);font-weight:700}
+.q-ask{font-size:.975rem;font-weight:600;color:var(--text);margin-top:1rem;padding-top:.85rem;
+  border-top:1px solid var(--bord)}
+
+.hint-btn{display:inline-flex;align-items:center;gap:.4rem;background:none;
+  border:1px solid var(--hint-bord);color:#b7892d;padding:.4rem .9rem;border-radius:var(--rs);
+  font-size:.8rem;cursor:pointer;font-family:'Noto Sans KR',sans-serif;margin-bottom:1rem;
+  transition:all .17s}
+.hint-btn:hover{background:var(--hint-bg)}
+.hint-box{display:none;background:var(--hint-bg);border:1px solid var(--hint-bord);
+  border-left:3px solid #b7892d;border-radius:var(--rs);padding:.8rem 1rem;
+  font-size:.85rem;color:#6e5a20;margin-bottom:1rem;line-height:1.75;animation:fadeIn .2s ease}
+.hint-box.show{display:block}
+
+.opts{display:flex;flex-direction:column;gap:.55rem}
+.opt{display:flex;align-items:flex-start;gap:.85rem;padding:.9rem 1.1rem;
+  background:var(--surf2);border:1.5px solid var(--bord);border-radius:var(--rs);
+  cursor:pointer;transition:all .17s;font-size:.92rem;user-select:none}
+.opt:hover:not(.locked){border-color:var(--accent);background:var(--sel-bg)}
+.opt.selected{border-color:var(--sel-bord);background:var(--sel-bg)}
+.opt.selected .opt-lbl{color:var(--acc2)}
+.opt.locked{cursor:default}
+.opt.g-correct{border-color:var(--ok)!important;background:var(--ok-bg)!important}
+.opt.g-correct .opt-lbl{color:var(--ok)!important}
+.opt.g-wrong{border-color:var(--no)!important;background:var(--no-bg)!important}
+.opt.g-wrong .opt-lbl{color:var(--no)!important}
+.opt-lbl{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.85rem;
+  min-width:22px;color:var(--muted);flex-shrink:0;padding-top:.05rem}
+.opt-txt{line-height:1.7}
+
+.grade-banner{display:none;margin-top:1rem;padding:.9rem 1.1rem;border-radius:var(--rs);
+  font-size:.875rem;font-weight:500;animation:slideUp .2s ease}
+.grade-banner.show{display:flex;align-items:flex-start;gap:.6rem}
+.grade-banner.correct{background:var(--ok-bg);border:1px solid rgba(28,107,62,.35);color:var(--ok)}
+.grade-banner.wrong{background:var(--no-bg);border:1px solid rgba(163,61,45,.35);color:var(--no)}
+.grade-icon{font-size:1.1rem;flex-shrink:0;margin-top:.05rem}
+
+.exp-box{display:none;margin-top:.75rem;padding:1rem 1.1rem;background:var(--surf2);
+  border:1px solid var(--bord);border-left:3px solid var(--acc2);border-radius:var(--rs);
+  font-size:.875rem;color:var(--text);line-height:1.85;animation:fadeIn .2s ease}
+.exp-box.show{display:block}
+.exp-head{font-size:.72rem;font-weight:700;color:var(--acc2);text-transform:uppercase;
+  letter-spacing:.07em;margin-bottom:.5rem}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.nav{display:flex;gap:.65rem;margin-top:1.1rem;align-items:center}
+.btn{padding:.75rem 1.25rem;border-radius:var(--rs);font-size:.875rem;font-weight:600;
+  font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .17s;
+  border:1.5px solid var(--bord);white-space:nowrap}
+.btn:disabled{opacity:.28;cursor:default}
+.btn-ghost{background:transparent;color:var(--muted);flex-shrink:0}
+.btn-ghost:hover:not(:disabled){border-color:var(--acc2);color:var(--acc2)}
+.btn-grade{flex:1;background:var(--accent);border-color:var(--accent);color:#fffaf0}
+.btn-grade:hover:not(:disabled){opacity:.88}
+.btn-grade:disabled{background:var(--surf2);border-color:var(--bord);color:var(--muted)}
+.btn-next{flex:1;background:var(--surf2);border-color:var(--bord);color:var(--text)}
+.btn-next:hover:not(:disabled){border-color:var(--acc2);color:var(--acc2)}
+.btn-result{flex:1;background:linear-gradient(135deg,#1d6b5f,#2a8a7a);border:none;color:#fffaf0}
+.btn-result:hover{opacity:.9}
+
+.score-screen{display:none;animation:fadeIn .3s ease}
+.score-screen.show{display:block}
+.score-hero{text-align:center;padding:2.5rem 1rem;background:var(--surf);
+  border:1px solid var(--bord);border-radius:var(--r);margin-bottom:1.5rem}
+.score-grade{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:2.5rem;
+  font-weight:700;padding:.5rem 2rem;border-radius:var(--r);margin-bottom:.75rem}
+.score-num{font-family:'JetBrains Mono',monospace;font-size:3.5rem;font-weight:700;
+  line-height:1;margin:.5rem 0}
+.score-sub{font-size:.9rem;color:var(--muted);margin-top:.3rem}
+.score-bar-wrap{background:var(--surf2);border-radius:99px;height:8px;margin:1.25rem 0 .4rem;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:99px;transition:width .6s ease}
+.section-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.25rem 0}
+.sec-card{background:var(--surf2);border:1px solid var(--bord);border-radius:var(--rs);
+  padding:.9rem 1rem}
+.sec-card .sec-name{font-size:.78rem;color:var(--muted);margin-bottom:.35rem}
+.sec-card .sec-val{font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700}
+.score-actions{display:flex;gap:.75rem;justify-content:center;margin-top:1.25rem}
+.btn-restart{padding:.75rem 2rem;background:var(--accent);border:none;border-radius:var(--rs);
+  color:#fffaf0;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'Noto Sans KR',sans-serif}
+.btn-restart:hover{opacity:.88}
+.btn-review{padding:.75rem 2rem;background:var(--surf2);border:1px solid var(--bord);
+  border-radius:var(--rs);color:var(--text);font-size:.9rem;font-weight:600;cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif}
+.btn-review:hover{border-color:var(--acc2);color:var(--acc2)}
+
+.sheet-area{margin-top:2rem}
+.sheet-toggle{width:100%;background:none;border:1px solid var(--bord);color:var(--muted);
+  padding:.6rem 1rem;border-radius:var(--rs);cursor:pointer;font-size:.82rem;
+  font-family:'Noto Sans KR',sans-serif;transition:all .17s;display:flex;
+  align-items:center;justify-content:center;gap:.4rem}
+.sheet-toggle:hover{border-color:var(--acc2);color:var(--acc2)}
+.sheet-wrap{display:none;overflow-x:auto;margin-top:.75rem}
+.sheet-wrap.show{display:block}
+.sheet-tbl{width:100%;border-collapse:collapse;font-size:.8rem}
+.sheet-tbl th,.sheet-tbl td{border:1px solid var(--bord);padding:.45rem .65rem;text-align:center}
+.sheet-tbl th{background:var(--surf2);color:var(--acc2);font-family:'JetBrains Mono',monospace;font-weight:700}
+.sheet-tbl td{font-family:'JetBrains Mono',monospace;color:var(--text)}
+.sheet-tbl tr:first-child td{font-weight:700;color:var(--acc2)}
+
+@media(max-width:540px){
+  .hdr h1{font-size:1.15rem}
+  .q-card{padding:1.25rem}
+  .section-scores{grid-template-columns:1fr 1fr 1fr}
+  .tab{font-size:.78rem;padding:.55rem .4rem}
+  .score-num{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hdr">
+    <div class="hdr-badge">📐 ALGORITHM PRACTICE</div>
+    <h1>9~11주차 알고리즘 예상문제</h1>
+    <p>Lec.09 – 11 &nbsp;·&nbsp; 3회차 &nbsp;·&nbsp; 회차당 12문항 &nbsp;·&nbsp; 4지선다</p>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div id="quiz-view">
+    <div class="prog-area">
+      <div class="prog-top">
+        <span class="prog-title" id="prog-txt">채점 0 / 12</span>
+        <div class="prog-stats">
+          <span class="stat-ok" id="st-ok">✓ 0</span>
+          <span class="stat-no" id="st-no">✗ 0</span>
+          <span class="stat-sel" id="st-sel">◎ 0</span>
+        </div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="q-dots" id="q-dots"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-num" id="q-num">Q1</span>
+        <span class="q-topic" id="q-topic"></span>
+        <span class="diff" id="q-diff"></span>
+      </div>
+      <div class="q-body" id="q-body"></div>
+
+      <button class="hint-btn" id="hint-btn" onclick="toggleHint()">
+        💡 힌트 보기
+      </button>
+      <div class="hint-box" id="hint-box"></div>
+
+      <div class="opts" id="opts"></div>
+      <div class="grade-banner" id="grade-banner"></div>
+      <div class="exp-box" id="exp-box">
+        <div class="exp-head">📖 풀이 해설</div>
+        <div id="exp-body"></div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="btn-prev" onclick="move(-1)">← 이전</button>
+      <button class="btn btn-grade" id="btn-grade" onclick="doGrade()" disabled>채점하기</button>
+      <button class="btn btn-next" id="btn-next" onclick="move(1)">다음 →</button>
+    </div>
+  </div>
+
+  <div class="score-screen" id="score-screen"></div>
+
+  <div class="sheet-area">
+    <button class="sheet-toggle" onclick="toggleSheet()">
+      <span id="sheet-arrow">▾</span> 전체 정답표 보기
+    </button>
+    <div class="sheet-wrap" id="sheet-wrap">
+      <table class="sheet-tbl">
+        <thead><tr><th>회차</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+          <th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+        <tbody id="sheet-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const LBL=['A','B','C','D'];
+const DIFF_LABEL={1:'★☆☆ 기초',2:'★★☆ 보통',3:'★★★ 심화'};
+const DIFF_CLS={1:'diff-1',2:'diff-2',3:'diff-3'};
+const ROUNDS=3;
+
+const DATA=[
+/* ── 제1회 ─────────────────────────────────────── */
+[
+{topic:"Scheduling — 개념",d:1,
+q:`<p><strong>Scheduling with Deadlines</strong>: 각 작업은 1단위 시간이 소요되며, deadline과 profit이 주어진다. Deadline 이전에 작업을 시작하면 해당 profit을 얻는다.</p>
+<div class="q-ask">이 문제에 대한 Greedy 전략으로 옳은 것은?</div>`,
+hint:"Greedy는 '가장 좋아 보이는 것부터' 선택합니다. 이 문제에서 '좋다'의 기준은 profit입니다.",
+opts:["profit이 큰 작업부터 선택하고, deadline 이전의 가장 늦은 빈 슬롯에 배치한다","deadline이 빠른 작업부터 선택하고, 순서대로 배치한다","weight가 작은 작업부터 선택한다","모든 가능한 조합을 시도한 뒤 최적을 선택한다"],ans:0,
+exp:"Scheduling with Deadlines의 Greedy 전략:<br>① profit 내림차순 정렬<br>② 각 작업을 deadline 이하의 <strong>가장 늦은 빈 슬롯</strong>에 배치<br>③ 빈 슬롯이 없으면 해당 작업 제외<br>이 방법으로 최적해를 보장합니다."},
+
+{topic:"Scheduling — Greedy 적용",d:2,
+q:`<p>아래 작업들에 <strong>profit 내림차순 greedy</strong>를 적용합니다.</p>
+<table><tr><th>Job</th><th>Deadline</th><th>Profit</th></tr>
+<tr><td>J1</td><td>2</td><td>30</td></tr><tr><td>J2</td><td>1</td><td>35</td></tr>
+<tr><td>J3</td><td>2</td><td>25</td></tr><tr><td>J4</td><td>1</td><td>40</td></tr></table>
+<div class="q-ask">최종 schedule과 총 profit은?</div>`,
+hint:"profit 내림차순: J4(40) > J2(35) > J1(30) > J3(25). 각 작업을 deadline 이하의 가장 늦은 빈 슬롯에 넣어보세요.",
+opts:["[J4, J1] · profit 70","[J2, J1] · profit 65","[J4, J3] · profit 65","[J1, J3] · profit 55"],ans:0,
+exp:"정렬: J4(40) > J2(35) > J1(30) > J3(25)<br>J4(d=1) → 슬롯1 배치<br>J2(d=1) → 슬롯1 이미 차서 <strong>제외</strong><br>J1(d=2) → 슬롯2 배치<br>J3(d=2) → 슬롯2 차서 제외<br>결과: <strong>[J4, J1], profit = 40+30 = 70</strong>"},
+
+{topic:"Huffman — Merge 순서",d:2,
+q:`<p><strong>Huffman Algorithm</strong>은 매 단계에서 빈도가 가장 작은 두 노드를 합칩니다.</p>
+<p>주어진 빈도: <code>2, 3, 7, 9, 18</code></p>
+<div class="q-ask">처음 세 번의 merge 결과는?</div>`,
+hint:"현재 빈도들 중 가장 작은 두 값을 꺼내 합치고, 합친 값을 다시 넣습니다. 이 과정을 세 번 반복하세요.",
+opts:["(2,3)→5, (5,7)→12, (9,12)→21","(2,3)→5, (7,9)→16, (5,16)→21","(2,7)→9, (3,9)→12, (9,18)→27","(2,3)→5, (5,7)→12, (12,18)→30"],ans:0,
+exp:"초기: {2, 3, 7, 9, 18}<br>1차: 2+3 = <strong>5</strong> → {5, 7, 9, 18}<br>2차: 5+7 = <strong>12</strong> → {9, 12, 18}<br>3차: 9+12 = <strong>21</strong> → {18, 21}"},
+
+{topic:"Huffman — WEPL 계산",d:3,
+q:`<p><strong>WEPL</strong>(Weighted External Path Length) = Σ(빈도 × 해당 잎의 깊이)</p>
+<p>주어진 빈도: <code>5, 9, 12, 13, 16, 45</code></p>
+<div class="q-ask">Huffman tree의 WEPL 값은?</div>`,
+hint:"합병 순서: 5+9=14 → 12+13=25 → 14+16=30 → 25+30=55 → 45+55=100. 각 잎의 최종 깊이를 구해 (빈도 × 깊이)를 모두 더하세요.",
+opts:["196","224","239","260"],ans:1,
+exp:"합병: 5+9=14, 12+13=25, 14+16=30, 25+30=55, 45+55=100<br>잎 깊이: 45→1, 12→3, 13→3, 16→3, 5→4, 9→4<br>WEPL = 45×1 + 12×3 + 13×3 + 16×3 + 5×4 + 9×4<br>= 45 + 36 + 39 + 48 + 20 + 36 = <strong>224</strong>"},
+
+{topic:"n-Queens — 배열 의미",d:1,
+q:`<p><strong>n-Queens</strong> 백트래킹에서 1차원 배열 <code>col[]</code>을 사용하여 queen의 위치를 표현합니다.</p>
+<div class="q-ask"><code>col[i] = j</code>가 의미하는 것은?</div>`,
+hint:"n-Queens에서는 한 행에 queen을 하나씩 놓습니다. 배열 인덱스가 행, 배열 값이 열입니다.",
+opts:["i번째 행의 queen이 j번째 열에 위치한다","j번째 행의 queen이 i번째 열에 위치한다","i번째 queen과 j번째 queen이 같은 열에 있다","queen이 (i,j)에서 대각선 충돌이 발생한다"],ans:0,
+exp:"<code>col[i] = j</code>는 <strong>i번째 행의 queen이 j번째 열</strong>에 있다는 뜻입니다.<br>예: col[3]=1이면 3번째 행, 1번째 열에 queen이 놓인 것입니다.<br>이 표현을 쓰면 같은 행 충돌은 원천적으로 방지되고, 같은 열과 대각선 충돌만 검사하면 됩니다."},
+
+{topic:"n-Queens — Promising 판단",d:2,
+q:`<p>4-Queens에서 현재 배치: <code>col[1]=2, col[2]=4</code></p>
+<p>충돌 조건: ① 같은 열 (<code>col[i]==col[k]</code>) ② 대각선 (<code>|col[i]-col[k]|==|i-k|</code>)</p>
+<div class="q-ask"><code>col[3]=3</code>으로 배치하면 어떤 상태인가?</div>`,
+hint:"col[3]=3을 이전 행들과 비교합니다. row1: col[1]=2와 비교 → 열 같은지, 대각선인지. row2: col[2]=4와 비교.",
+opts:["같은 열 충돌 → nonpromising","대각선 충돌 → nonpromising","충돌 없음 → promising","행 충돌 → nonpromising"],ans:1,
+exp:"col[3]=3 검사:<br>vs row1(col=2): 열 3≠2 ✓, 대각선 |3-2|=1, |3-1|=2, 1≠2 ✓<br>vs row2(col=4): 열 3≠4 ✓, 대각선 |3-4|=1, |3-2|=1, <strong>1==1 ✗</strong><br>→ row2와 <strong>대각선 충돌</strong> → nonpromising"},
+
+{topic:"Sum-of-Subsets — 상태 추적",d:2,
+q:`<p>Sum-of-Subsets: <code>w=[3,4,5,6]</code>, 목표합 <code>W=13</code></p>
+<p>현재: w₁=3 <strong>포함</strong>, w₂=4 <strong>포함</strong>한 상태</p>
+<p>Promising 조건: <code>weight+total ≥ W</code> 이고 <code>(weight==W 또는 weight+w[i+1] ≤ W)</code></p>
+<div class="q-ask">현재 weight, total 값과 promising 여부는?</div>`,
+hint:"weight = 선택한 원소의 합 = 3+4. total = 아직 선택 가능한 원소의 합 = 5+6. 두 가지 promising 조건을 각각 확인하세요.",
+opts:["weight=7, total=11, promising","weight=7, total=11, nonpromising","weight=12, total=6, promising","weight=7, total=6, nonpromising"],ans:0,
+exp:"weight = 3+4 = 7, total = 5+6 = 11<br>① weight+total ≥ W → 7+11=18 ≥ 13 ✓<br>② weight+w[3] ≤ W → 7+5=12 ≤ 13 ✓<br>두 조건 모두 만족 → <strong>promising</strong>"},
+
+{topic:"Graph Coloring — Promising",d:2,
+q:`<p>간선: <code>(1,2), (1,3), (2,4), (3,4)</code></p>
+<p>현재 배색: <code>vcolor[1]=1, vcolor[2]=2, vcolor[3]=1</code></p>
+<p>사용 가능한 색: 1, 2, 3</p>
+<div class="q-ask">정점 4에 배정할 수 있는 색은?</div>`,
+hint:"정점 4에 인접한 정점이 어디인지 간선 목록에서 확인하세요. 인접 정점이 쓰고 있는 색은 사용 불가합니다.",
+opts:["색 1","색 2","색 3","가능한 색이 없다"],ans:2,
+exp:"정점 4의 인접 정점: 2(색2), 3(색1)<br>→ 색1 불가(정점3), 색2 불가(정점2)<br>→ <strong>색3만 가능</strong>"},
+
+{topic:"Hamiltonian — 판별",d:1,
+q:`<p>무방향 그래프 간선: <code>(1,2), (2,3), (3,4), (4,5), (5,1), (2,5)</code></p>
+<p><strong>Hamiltonian Circuit</strong>: 모든 정점을 정확히 한 번씩 방문하고 출발점으로 돌아오는 경로</p>
+<div class="q-ask">경로 <code>1→2→3→4→5→1</code>은 Hamiltonian circuit인가?</div>`,
+hint:"① 모든 정점을 방문하는가? ② 각 정점을 정확히 한 번만 방문하는가? ③ 마지막→출발점 간선이 있는가?",
+opts:["Hamiltonian circuit이다","정점 2를 두 번 방문하므로 아니다","간선 (5,1)이 없으므로 아니다","모든 정점을 방문하지 않으므로 아니다"],ans:0,
+exp:"경로: 1→2(✓) → 2→3(✓) → 3→4(✓) → 4→5(✓) → 5→1(간선 있음 ✓)<br>정점 1,2,3,4,5 모두 정확히 한 번씩 방문<br>→ <strong>Hamiltonian Circuit 성립</strong>"},
+
+{topic:"0-1 Knapsack — DP 점화식",d:2,
+q:`<p>0-1 Knapsack DP에서 <code>P[i][w]</code>는 처음 i개 물건만 고려하고 용량 w에서의 최대 profit입니다.</p>
+<div class="q-ask"><code>w_i ≤ w</code>일 때 <code>P[i][w]</code>의 점화식으로 옳은 것은?</div>`,
+hint:"i번째 물건을 넣는 경우와 넣지 않는 경우 중 큰 값을 선택합니다. 넣으면 profit을 얻고 용량이 줄어듭니다.",
+opts:["max(P[i-1][w], p_i + P[i-1][w-w_i])","max(P[i][w-1], p_i + P[i-1][w])","P[i-1][w] + P[i-1][w-w_i]","min(P[i-1][w], p_i + P[i][w-w_i])"],ans:0,
+exp:"i번째 물건을 <strong>넣지 않는 경우</strong>: P[i-1][w]<br>i번째 물건을 <strong>넣는 경우</strong>: p_i + P[i-1][w-w_i]<br>둘 중 큰 값: <strong>max(P[i-1][w], p_i + P[i-1][w-w_i])</strong>"},
+
+{topic:"Knapsack — Greedy vs DP",d:2,
+q:`<p>Knapsack 문제에는 물건을 쪼갤 수 있는 <strong>Fractional</strong>과 쪼갤 수 없는 <strong>0-1</strong> 두 가지가 있습니다.</p>
+<div class="q-ask">두 문제에 대한 설명으로 옳은 것은?</div>`,
+hint:"Fractional은 남은 용량을 물건의 일부로 꽉 채울 수 있지만, 0-1은 통째로만 넣거나 빼야 합니다.",
+opts:["Fractional은 profit/weight 순 Greedy로 최적해가 보장되고, 0-1은 보장되지 않는다","둘 다 Greedy로 최적해가 보장된다","둘 다 반드시 DP로만 풀어야 한다","0-1은 Greedy로 최적해가 보장되고, Fractional은 보장되지 않는다"],ans:0,
+exp:"<strong>Fractional Knapsack</strong>: 물건을 쪼갤 수 있어 profit/weight 비율 순 Greedy가 최적해 보장<br><strong>0-1 Knapsack</strong>: 물건을 쪼갤 수 없어 Greedy가 남은 용량을 최적으로 채우지 못할 수 있음<br>→ 0-1은 DP 또는 Backtracking으로 풀어야 합니다."},
+
+{topic:"Backtracking — 개념",d:1,
+q:`<p><strong>Backtracking</strong>은 상태공간트리를 DFS로 탐색하면서 유망하지 않은(nonpromising) 노드에서 되돌아가는 기법입니다.</p>
+<div class="q-ask">가지치기(pruning)의 역할로 옳은 것은?</div>`,
+hint:"가지치기는 해가 될 수 없는 경로를 미리 차단합니다.",
+opts:["nonpromising 노드의 하위 트리를 탐색하지 않아 탐색 공간을 줄인다","모든 노드를 반드시 방문하도록 보장한다","상태공간트리를 BFS로 탐색하도록 변환한다","최적해가 아닌 모든 후보를 사전에 삭제한다"],ans:0,
+exp:"<strong>가지치기(pruning)</strong>: nonpromising 노드를 발견하면 그 아래 하위 트리 전체를 탐색하지 않고 부모로 되돌아갑니다(backtrack).<br>이를 통해 탐색해야 할 노드 수를 크게 줄일 수 있습니다.<br>단, 최적해는 여전히 보장됩니다."}
+],
+
+/* ── 제2회 ─────────────────────────────────────── */
+[
+{topic:"Scheduling — Greedy 적용",d:2,
+q:`<p>아래 작업들에 <strong>profit 내림차순 greedy</strong>를 적용합니다.</p>
+<table><tr><th>Job</th><th>Deadline</th><th>Profit</th></tr>
+<tr><td>J1</td><td>3</td><td>40</td></tr><tr><td>J2</td><td>1</td><td>35</td></tr>
+<tr><td>J3</td><td>1</td><td>30</td></tr><tr><td>J4</td><td>2</td><td>25</td></tr>
+<tr><td>J5</td><td>3</td><td>20</td></tr></table>
+<div class="q-ask">최종 schedule과 총 profit은?</div>`,
+hint:"정렬: J1(40)>J2(35)>J3(30)>J4(25)>J5(20). J1→슬롯3, J2→슬롯1, J3→슬롯1(이미 차서 제외?), J4→슬롯2, J5→?",
+opts:["[J2, J4, J1] · profit 100","[J1, J2, J5] · profit 95","[J3, J4, J1] · profit 95","[J2, J3, J5] · profit 85"],ans:0,
+exp:"J1(40)→슬롯3 / J2(35)→슬롯1 / J3(30)→슬롯1 차서 제외 / J4(25)→슬롯2 / J5(20)→슬롯3·2·1 모두 차서 제외<br>시간순 <strong>[J2, J4, J1]</strong>, profit = 35+25+40 = <strong>100</strong>"},
+
+{topic:"Huffman — 인코딩/디코딩",d:2,
+q:`<p>Huffman tree에서 다음과 같이 인코딩됩니다:</p>
+<p><code>a:00, d:01, f:10, c:110, b:1110, e:1111</code></p>
+<div class="q-ask">비트열 <code>100011101111</code>을 디코딩한 결과는?</div>`,
+hint:"prefix code이므로 왼쪽부터 순서대로 매칭합니다. 10→?, 00→?, 1110→?, 1111→?",
+opts:["fabe","facd","fade","fcbe"],ans:0,
+exp:"비트열을 왼쪽부터 prefix code로 분리:<br><code>10</code>→f, <code>00</code>→a, <code>1110</code>→b, <code>1111</code>→e<br>→ <strong>fabe</strong><br>Prefix code이므로 앞을 미리 볼 필요 없이 유일하게 디코딩됩니다."},
+
+{topic:"Huffman — Prefix Code",d:2,
+q:`<p>Huffman code는 <strong>Prefix Code</strong>의 일종입니다.</p>
+<div class="q-ask">Prefix Code의 특성으로 옳은 것은?</div>`,
+hint:"'prefix'는 접두어를 뜻합니다. 어떤 코드가 다른 코드의 앞부분이 되면 디코딩이 모호해집니다.",
+opts:["어떤 문자의 코드가 다른 문자 코드의 접두어가 되지 않아 즉시 디코딩할 수 있다","모든 문자의 코드 길이가 동일하다","가장 빈번한 문자가 가장 긴 코드를 갖는다","코드를 이진 트리로 표현할 수 없다"],ans:0,
+exp:"<strong>Prefix Code</strong>: 어떤 코드워드도 다른 코드워드의 접두어(prefix)가 아닌 코드<br>→ 비트열을 왼쪽부터 읽으면서 매칭되는 즉시 해당 문자로 확정 가능<br>→ 모든 prefix code는 이진 트리의 <strong>잎 노드</strong>에 문자를 배치하여 표현 가능"},
+
+{topic:"n-Queens — 대각선 조건",d:2,
+q:`<p>n-Queens 백트래킹에서 <code>promising</code> 함수는 두 가지 충돌을 검사합니다.</p>
+<pre>if (col[i] == col[k] || _____)
+    flag = false;</pre>
+<div class="q-ask">대각선 충돌을 검사하는 빈칸에 들어갈 조건식은?</div>`,
+hint:"두 queen이 같은 대각선에 있으면 행 차이와 열 차이가 같습니다.",
+opts:["abs(col[i] - col[k]) == abs(i - k)","col[i] + col[k] == i + k","abs(col[i] - col[k]) == i + k","col[i] * col[k] == i * k"],ans:0,
+exp:"대각선 충돌 조건: 행 차이 = 열 차이<br><strong>|col[i] - col[k]| == |i - k|</strong><br>예: queen A가 (2,4), queen B가 (4,2)이면<br>|4-2|=2 == |2-4|=2 → 같은 대각선 → 충돌"},
+
+{topic:"Sum-of-Subsets — 가지치기",d:2,
+q:`<p>Sum-of-Subsets 백트래킹에서 가지치기를 위한 nonpromising 조건이 있습니다.</p>
+<p><code>weight</code>: 현재까지 선택한 원소의 합<br>
+<code>total</code>: 남은 원소들의 합<br>
+<code>W</code>: 목표 합</p>
+<div class="q-ask">노드가 nonpromising이 되는 조건으로 옳은 것은?</div>`,
+hint:"두 가지 경우를 생각합니다: ① 다음 원소를 넣으면 초과 ② 남은 것 다 넣어도 부족",
+opts:["weight + w[i+1] > W 또는 weight + total < W","weight > W 또는 total > W","weight + total == W 또는 weight < 0","weight < W 그리고 total < W"],ans:0,
+exp:"nonpromising 조건 두 가지:<br>① <strong>weight + w[i+1] > W</strong>: 다음 원소(가장 작은)를 넣어도 초과 → 이후 모든 원소도 당연히 초과<br>② <strong>weight + total < W</strong>: 남은 원소를 전부 넣어도 목표에 못 미침<br>→ 두 경우 모두 더 탐색할 필요 없음"},
+
+{topic:"Graph Coloring — m-Coloring",d:2,
+q:`<p>삼각형 그래프(K₃): 정점 3개가 모두 서로 인접합니다.</p>
+<p>간선: <code>(1,2), (1,3), (2,3)</code></p>
+<div class="q-ask">이 그래프에서 2-coloring과 3-coloring의 가능 여부는?</div>`,
+hint:"2-coloring: 정점1=색1, 정점2=색2이면 정점3은 1,2 모두 인접하므로…? 3-coloring은 각각 다른 색을 줄 수 있나요?",
+opts:["2-coloring 가능, 3-coloring 불가능","2-coloring 불가능, 3-coloring 가능","둘 다 가능","둘 다 불가능"],ans:1,
+exp:"K₃(삼각형): 3개 정점이 모두 서로 인접<br><strong>2-coloring</strong>: v1=색1, v2=색2 → v3은 1,2 모두 인접하여 불가능 → <strong>불가능</strong><br><strong>3-coloring</strong>: v1=색1, v2=색2, v3=색3 → <strong>가능</strong><br>최소 색 수(chromatic number) = 3"},
+
+{topic:"Hamiltonian — 마지막 조건",d:2,
+q:`<p>Hamiltonian circuit 백트래킹의 <code>promising</code> 함수에서 마지막 정점(n-1번째)을 배치할 때 추가 확인이 필요합니다.</p>
+<div class="q-ask">마지막 단계에서 추가로 확인해야 하는 조건은?</div>`,
+hint:"Hamiltonian 'circuit'은 순환 경로입니다. 마지막 정점에서 어디로 돌아가야 하나요?",
+opts:["마지막 정점이 시작 정점과 인접한지","마지막 정점의 번호가 가장 큰지","마지막 정점이 첫 정점과 같은 색인지","마지막 정점의 profit이 최대인지"],ans:0,
+exp:"Hamiltonian <strong>circuit</strong>은 모든 정점 방문 후 시작점으로 돌아와야 합니다.<br>코드에서: <code>if (i == n-1 && !W[vindex[n-1]][vindex[0]]) → nonpromising</code><br>→ <strong>마지막 정점과 시작 정점 사이에 간선이 있는지</strong> 반드시 확인"},
+
+{topic:"0-1 Knapsack — DP 테이블",d:2,
+q:`<p>W=5, 물건 (무게, profit): <code>(2,3), (3,4), (4,5)</code></p>
+<p><code>P[i][w]</code> = 처음 i개 물건, 용량 w에서의 최대 profit</p>
+<div class="q-ask"><code>P[2][5]</code>의 값은?</div>`,
+hint:"P[1][w]: 물건1(w=2,p=3)만 고려. P[2][5]: 물건2(w=3,p=4)를 넣는 경우 = 4+P[1][5-3]=4+P[1][2]=4+3=7. 넣지 않는 경우 = P[1][5]=3.",
+opts:["5","7","8","9"],ans:1,
+exp:"P[1][w]: w≥2이면 3, 아니면 0<br>P[2][5] = max(P[1][5], 4+P[1][5-3])<br>= max(3, 4+P[1][2])<br>= max(3, 4+3) = <strong>7</strong><br>물건 1+2를 모두 넣으면 무게=5, profit=7"},
+
+{topic:"Knapsack BT — Bound 계산",d:3,
+q:`<p>0-1 Knapsack Backtracking에서 <strong>bound</strong>는 현재 노드에서 얻을 수 있는 profit의 상한입니다.</p>
+<p>W=16, 비율 정렬된 물건: <code>①(w=2,p=40) ②(w=5,p=30) ③(w=10,p=50) ④(w=5,p=10)</code></p>
+<div class="q-ask">물건 ①만 포함한 노드의 bound는?</div>`,
+hint:"① 포함 후: profit=40, 잔여용량=14. ②를 전부 넣고(profit=70, 잔여=9), ③은 w=10>9이므로 9/10만큼 부분 포함합니다.",
+opts:["70","90","105","115"],ans:3,
+exp:"①포함: profit=40, weight=2, 잔여=14<br>②전부: profit=70, weight=7, 잔여=9<br>③부분: 50×(9/10)=45 (fractional로 상한 계산)<br>bound = 40+30+45 = <strong>115</strong>"},
+
+{topic:"Knapsack — Greedy 반례",d:2,
+q:`<p>W=30, 물건 정보:</p>
+<table><tr><th>Item</th><th>Weight</th><th>Profit</th><th>Ratio</th></tr>
+<tr><td>1</td><td>5</td><td>50</td><td>10</td></tr>
+<tr><td>2</td><td>10</td><td>60</td><td>6</td></tr>
+<tr><td>3</td><td>20</td><td>140</td><td>7</td></tr></table>
+<div class="q-ask">0-1 Knapsack에서 ratio 순 Greedy 결과와 실제 최적해를 비교하면?</div>`,
+hint:"Greedy: ratio 순으로 item1(10) → item3(7) → item2(6). item1+item3 = w25, p190. 최적은 item2+item3 = w30, p200.",
+opts:["Greedy=190, 최적=200으로 Greedy가 최적이 아니다","Greedy=200, 최적=200으로 일치한다","Greedy=190, 최적=250으로 차이가 크다","Greedy=110, 최적=200으로 차이가 크다"],ans:0,
+exp:"Greedy(ratio순): item1(w=5,p=50) + item3(w=20,p=140) = w25, <strong>profit=190</strong><br>item2는 w=10 > 남은5 → 제외<br>최적해: item2(w=10) + item3(w=20) = w30, <strong>profit=200</strong><br>→ Greedy가 최적이 아님 (남는 용량 5를 활용 못함)"},
+
+{topic:"Backtracking — 상태공간트리",d:2,
+q:`<p>Sum-of-Subsets에서 원소가 n개일 때 상태공간트리의 구조를 분석합니다.</p>
+<div class="q-ask">원소가 n개일 때 상태공간트리의 전체 노드 수는?</div>`,
+hint:"각 원소마다 포함/미포함 두 선택지 → 이진 트리. 레벨 0(루트)부터 레벨 n까지 노드 수를 합산하세요.",
+opts:["2ⁿ","2ⁿ⁺¹ − 1","n!","n²"],ans:1,
+exp:"각 원소에 대해 포함/미포함 → 이진 상태공간트리<br>레벨 0: 1개, 레벨 1: 2개, …, 레벨 n: 2ⁿ개<br>전체 = 1 + 2 + 4 + … + 2ⁿ = <strong>2ⁿ⁺¹ − 1</strong>"},
+
+{topic:"시간 복잡도 — Huffman",d:2,
+q:`<p>Huffman 알고리즘은 priority queue(min-heap)를 사용하여 매 단계 가장 작은 두 노드를 합칩니다.</p>
+<div class="q-ask">n개의 문자에 대해 Huffman 알고리즘의 시간 복잡도는?</div>`,
+hint:"for 루프가 n-1번 반복되고, 각 반복에서 heap의 insert와 remove는 각각 O(lg n)입니다.",
+opts:["Θ(n)","Θ(n lg n)","Θ(n²)","Θ(2ⁿ)"],ans:1,
+exp:"n-1번 반복 × 각 반복에서 heap 연산 O(lg n)<br>= (n-1) × O(lg n) = <strong>Θ(n lg n)</strong>"}
+],
+
+/* ── 제3회 ─────────────────────────────────────── */
+[
+{topic:"Scheduling — Feasible Set",d:2,
+q:`<p>Scheduling with Deadlines에서 작업 집합 S가 <strong>feasible</strong>한지 효율적으로 판단하는 방법이 있습니다.</p>
+<div class="q-ask">Lemma에 따른 feasibility 판단 방법으로 옳은 것은?</div>`,
+hint:"교재의 Lemma: S가 feasible ⟺ 특정 순서로 나열한 sequence가 feasible. 그 순서는 무엇일까요?",
+opts:["작업을 deadline 오름차순으로 나열한 sequence가 feasible한지 확인한다","작업을 profit 내림차순으로 나열한 sequence가 feasible한지 확인한다","모든 가능한 sequence를 시도해본다","작업 수가 deadline 최대값보다 작은지 확인한다"],ans:0,
+exp:"<strong>Lemma</strong>: 집합 S가 feasible ⟺ S의 작업을 <strong>deadline 오름차순</strong>으로 나열한 sequence가 feasible<br>→ 모든 permutation을 볼 필요 없이 하나의 sequence만 확인하면 됩니다.<br>이를 이용하면 Scheduling 알고리즘의 시간복잡도가 Θ(n²)이 됩니다."},
+
+{topic:"Scheduling — Greedy 적용",d:2,
+q:`<p>아래 작업들에 <strong>profit 내림차순 greedy</strong>를 적용합니다.</p>
+<table><tr><th>Job</th><th>Deadline</th><th>Profit</th></tr>
+<tr><td>J1</td><td>1</td><td>50</td></tr><tr><td>J2</td><td>2</td><td>40</td></tr>
+<tr><td>J3</td><td>1</td><td>30</td></tr><tr><td>J4</td><td>3</td><td>20</td></tr></table>
+<div class="q-ask">최종 schedule과 총 profit은?</div>`,
+hint:"정렬: J1(50)>J2(40)>J3(30)>J4(20). J1→슬롯1, J2→슬롯2, J3→슬롯1(차서 제외), J4→슬롯3.",
+opts:["[J1, J2, J4] · profit 110","[J1, J3, J4] · profit 100","[J2, J3, J4] · profit 90","[J1, J2, J3] · profit 120"],ans:0,
+exp:"정렬: J1(50) > J2(40) > J3(30) > J4(20)<br>J1(d=1)→슬롯1 ✓ / J2(d=2)→슬롯2 ✓ / J3(d=1)→슬롯1 차서 제외 / J4(d=3)→슬롯3 ✓<br>결과: <strong>[J1, J2, J4], profit = 50+40+20 = 110</strong>"},
+
+{topic:"n-Queens — 해 추적",d:2,
+q:`<p>4-Queens에서 현재: <code>col[1]=2, col[2]=4, col[3]=1</code></p>
+<div class="q-ask"><code>col[4]=3</code>으로 놓으면 어떤 상태인가?</div>`,
+hint:"col[4]=3을 이전 세 행과 모두 비교합니다. 같은 열인지, 대각선(|열차|==|행차|)인지 하나씩 확인하세요.",
+opts:["같은 열 충돌","대각선 충돌","promising (4-Queens의 해)","행 충돌"],ans:2,
+exp:"col[4]=3 검사:<br>vs row1(col=2): |3-2|=1, |4-1|=3, 1≠3 ✓<br>vs row2(col=4): |3-4|=1, |4-2|=2, 1≠2 ✓<br>vs row3(col=1): |3-1|=2, |4-3|=1, 2≠1 ✓<br>→ 모든 조건 통과, <strong>promising</strong><br>[2,4,1,3]은 4-Queens의 대표적인 해입니다."},
+
+{topic:"Sum-of-Subsets — 코드 분석",d:3,
+q:`<p>Sum-of-Subsets 백트래킹의 <code>promising</code> 함수입니다.</p>
+<pre>bool promising(int i, int weight, int total) {
+    return (weight + total >= W)
+        && (weight == W || _____);
+}</pre>
+<div class="q-ask">빈칸에 들어갈 조건식은?</div>`,
+hint:"weight가 아직 W보다 작을 때, 다음에 넣을 원소(w[i+1])를 넣어도 W를 초과하지 않는지 확인합니다.",
+opts:["weight + w[i+1] <= W","weight + w[i+1] >= W","weight - w[i+1] <= W","total + w[i+1] <= W"],ans:0,
+exp:"promising 조건 두 부분:<br>① <code>weight + total >= W</code>: 남은 것 다 넣으면 W에 도달 가능<br>② <code>weight == W</code>: 이미 목표 달성 → true<br>   또는 <code><strong>weight + w[i+1] <= W</strong></code>: 다음 원소 넣어도 초과 안 함<br>w가 오름차순 정렬되어 있으므로 w[i+1]이 남은 것 중 가장 작습니다."},
+
+{topic:"Graph Coloring — Nonpromising",d:2,
+q:`<p>Graph Coloring 백트래킹의 <code>promising</code> 함수에서 핵심 조건입니다.</p>
+<pre>while (j < i && flag) {
+    if (W[i][j] && _____)
+        flag = false;
+    j++;
+}</pre>
+<div class="q-ask">빈칸에 들어갈 조건은?</div>`,
+hint:"W[i][j]는 정점 i와 j가 인접한지 확인합니다. 인접하면서 어떤 조건이 추가로 만족되면 nonpromising인가요?",
+opts:["vcolor[i] == vcolor[j]","vcolor[i] != vcolor[j]","i == j","W[i][j] == false"],ans:0,
+exp:"Graph Coloring의 제약: <strong>인접한 두 정점이 같은 색이면 안 됨</strong><br><code>W[i][j]</code>: 인접 여부 확인<br><code><strong>vcolor[i] == vcolor[j]</strong></code>: 색이 같은지 확인<br>→ 인접하면서 색이 같으면 nonpromising"},
+
+{topic:"Hamiltonian — Promising 조건",d:2,
+q:`<p>Hamiltonian circuit 백트래킹에서 i번째 정점이 nonpromising이 되는 여러 조건이 있습니다.</p>
+<div class="q-ask">다음 중 nonpromising 조건이 <strong>아닌</strong> 것은?</div>`,
+hint:"nonpromising 조건 3가지: ① 이전 정점과 비인접 ② 이미 방문한 정점 중복 ③ 마지막인데 시작점과 비인접. 이 중에 없는 것은?",
+opts:["이전 정점과 인접하지 않은 경우","이미 방문한 정점을 다시 방문하는 경우","마지막 정점이 시작 정점과 인접하지 않은 경우","정점의 번호가 홀수인 경우"],ans:3,
+exp:"Hamiltonian circuit의 nonpromising 조건:<br>① <code>!W[vindex[i-1]][vindex[i]]</code>: 이전 정점과 비인접<br>② <code>vindex[i] == vindex[j]</code>: 이미 방문한 정점 중복<br>③ <code>i==n-1 && !W[vindex[n-1]][vindex[0]]</code>: 마지막인데 시작점과 비인접<br>정점 번호가 홀수인 것은 <strong>관련 없음</strong>"},
+
+{topic:"0-1 Knapsack — DP 계산",d:3,
+q:`<p>W=7, 물건 (무게, profit): <code>(1,1), (3,4), (4,5), (5,7)</code></p>
+<div class="q-ask"><code>P[4][7]</code>의 값은?</div>`,
+hint:"DP 테이블을 한 행씩 채웁니다. P[3][7]까지 먼저 계산하세요. item2+item3 = w3+w4=7, p=4+5=9가 가능한지 확인.",
+opts:["7","8","9","10"],ans:2,
+exp:"P[1]: w≥1이면 1<br>P[2][7] = max(P[1][7], 4+P[1][4]) = max(1,4+1) = 5<br>P[3][7] = max(P[2][7], 5+P[2][3]) = max(5, 5+4) = <strong>9</strong><br>P[4][7] = max(P[3][7], 7+P[3][2]) = max(9, 7+1) = max(9,8) = <strong>9</strong><br>최적: item2+item3 (w=7, p=9)"},
+
+{topic:"Knapsack BT — 전체 추적",d:3,
+q:`<p>0-1 Knapsack Backtracking: W=16, 비율 정렬된 물건:</p>
+<p><code>①(w=2,p=40) ②(w=5,p=30) ③(w=10,p=50) ④(w=5,p=10)</code></p>
+<div class="q-ask">백트래킹 완료 후 최종 maxprofit과 bestset은?</div>`,
+hint:"교재 예제와 동일합니다. 상태공간트리를 DFS로 탐색하면서 bound를 계산해 가지치기합니다. item1+item3 조합을 확인하세요.",
+opts:["maxprofit=80, bestset={1,2,4}","maxprofit=90, bestset={1,3}","maxprofit=120, bestset={1,2,3}","maxprofit=70, bestset={1,2}"],ans:1,
+exp:"교재 예제 추적 결과:<br>• {1,2} → profit=70, weight=7, bound=115 → promising<br>• {1,2,3} → weight=17>16 → nonpromising<br>• {1,2,not3,4} → profit=80, weight=12, bound=80 → maxprofit=80<br>• {1,not2,3} → profit=90, weight=12 → <strong>maxprofit=90</strong>, bestset={1,3}<br>• 이후 노드들은 bound≤90 → 모두 가지치기<br>최종: <strong>maxprofit=90, bestset={1,3}</strong>"},
+
+{topic:"Knapsack — DP vs Backtracking",d:2,
+q:`<p>0-1 Knapsack은 DP와 Backtracking 두 가지 방법으로 풀 수 있습니다.</p>
+<div class="q-ask">두 방법의 비교로 옳은 것은?</div>`,
+hint:"DP는 테이블을 채우는 방식, Backtracking은 상태공간트리를 탐색하면서 가지치기합니다. 각각의 시간 복잡도를 생각해보세요.",
+opts:["DP는 O(min(2ⁿ, nW)), BT는 최악 Θ(2ⁿ)이지만 가지치기로 실제로는 훨씬 적은 노드를 방문한다","DP는 항상 Backtracking보다 느리다","Backtracking은 항상 DP보다 빠르다","둘 다 정확히 같은 수의 연산을 수행한다"],ans:0,
+exp:"<strong>DP</strong>: 테이블 기반, 최악 O(min(2ⁿ, nW))<br><strong>Backtracking</strong>: 상태공간트리 DFS, 최악 Θ(2ⁿ)<br>실제로는 bound 기반 가지치기로 많은 노드를 건너뜀<br>두 방법 모두 <strong>정확한 최적해</strong>를 보장합니다."},
+
+{topic:"Backtracking — Promising 함수",d:2,
+q:`<p>0-1 Knapsack Backtracking에서 <code>promising</code> 함수는 bound를 계산합니다.</p>
+<div class="q-ask">노드가 nonpromising이 되는 조건으로 옳은 것은?</div>`,
+hint:"두 가지: ① 용량이 이미 가득 찬 경우 ② bound가 현재 최고 profit 이하인 경우",
+opts:["weight ≥ W 이거나 bound ≤ maxprofit","weight < W 이고 bound > maxprofit","profit > maxprofit 이거나 weight == 0","weight > W 이고 bound > maxprofit"],ans:0,
+exp:"nonpromising 조건:<br>① <code><strong>weight ≥ W</strong></code>: 용량 초과 또는 정확히 같음 (최적화 문제이므로 =도 해당)<br>② <code><strong>bound ≤ maxprofit</strong></code>: 이 노드 아래에서 최대로 잘해도 현재 최고 profit을 넘지 못함<br>→ 두 경우 모두 확장할 가치가 없음"},
+
+{topic:"Huffman — 최적성",d:2,
+q:`<p>Huffman code가 최적 이진 코드를 보장한다는 것은 증명 가능합니다.</p>
+<div class="q-ask">이 최적성의 근거가 되는 보조정리(Lemma)는?</div>`,
+hint:"이진 트리의 구조적 특성에 관한 Lemma입니다. 내부 노드의 자식 수에 주목하세요.",
+opts:["최적 이진 prefix code에 대응하는 이진 트리는 full binary tree이다","모든 이진 트리는 Huffman tree이다","빈도가 높은 문자일수록 깊이가 깊다","이진 트리의 높이는 항상 log n이다"],ans:0,
+exp:"<strong>Lemma</strong>: 최적 이진 prefix code에 대응하는 이진 트리는 <strong>full binary tree</strong>이다.<br>즉, 모든 내부 노드(nonleaf)가 정확히 두 자식을 가집니다.<br>만약 한 자식만 있는 내부 노드가 있다면, 그 자식을 올려서 더 짧은 코드를 만들 수 있으므로 최적이 아닙니다."},
+
+{topic:"종합 — 알고리즘 분류",d:2,
+q:`<p>각 문제에 가장 적합한 알고리즘 설계 기법을 매칭합니다.</p>
+<div class="q-ask">다음 매칭 중 <strong>모두 옳은</strong> 것은?</div>`,
+hint:"Huffman: 매번 가장 좋은 선택. n-Queens: 놓다가 충돌하면 되돌아감. 0-1 Knapsack DP: 표를 채워서 풂.",
+opts:["Huffman → Greedy, n-Queens → Backtracking, 0-1 Knapsack 표 풀이 → DP","Huffman → DP, n-Queens → Greedy, 0-1 Knapsack → Backtracking","Huffman → Backtracking, n-Queens → DP, 0-1 Knapsack → Greedy","Huffman → Greedy, n-Queens → DP, 0-1 Knapsack → Greedy"],ans:0,
+exp:"<strong>Huffman Code</strong>: 매번 빈도가 가장 작은 두 노드를 선택 → <strong>Greedy</strong><br><strong>n-Queens</strong>: queen을 놓다가 충돌하면 이전 단계로 돌아감 → <strong>Backtracking</strong><br><strong>0-1 Knapsack (표 풀이)</strong>: P[i][w] 테이블을 채워 최적값 계산 → <strong>Dynamic Programming</strong>"}
+]
+]; // end DATA
+
+let cr=0,cq=0;
+let ST=Array.from({length:ROUNDS},()=>Array.from({length:12},()=>({sel:null,graded:false})));
+
+const ST_KEY='quiz-algo911-state';
+function saveState(){localStorage.setItem(ST_KEY,JSON.stringify({cr,cq,ST}));}
+function loadState(){
+  try{
+    const d=JSON.parse(localStorage.getItem(ST_KEY));
+    if(d&&d.ST&&d.ST.length===ROUNDS){cr=d.cr;cq=d.cq;ST=d.ST;}
+  }catch(e){}
+}
+
+function init(){
+  loadState();
+  const tabs=document.getElementById('tabs');
+  const labels=['제1회','제2회','제3회'];
+  tabs.innerHTML=labels
+    .map((t,i)=>`<button class="tab${i===0?' active':''}" onclick="switchRound(${i})">${t}</button>`).join('');
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===cr));
+  renderSheet();
+  renderAll();
+}
+
+function switchRound(r){
+  cr=r;cq=0;saveState();
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===r));
+  document.getElementById('score-screen').classList.remove('show');
+  document.getElementById('quiz-view').style.display='';
+  renderAll();
+}
+
+function renderAll(){renderDots();renderQ();renderNav();}
+
+function renderDots(){
+  const qs=DATA[cr];
+  let graded=0,ok=0,no=0,sel=0;
+  qs.forEach((_,i)=>{
+    const s=ST[cr][i];
+    if(s.graded){graded++;if(s.sel===qs[i].ans)ok++;else no++;}
+    else if(s.sel!==null)sel++;
+  });
+  document.getElementById('prog-txt').textContent=`채점 ${graded} / 12`;
+  document.getElementById('prog-fill').style.width=(graded/12*100)+'%';
+  document.getElementById('st-ok').textContent='✓ '+ok;
+  document.getElementById('st-no').textContent='✗ '+no;
+  document.getElementById('st-sel').textContent='◎ '+sel;
+  document.getElementById('q-dots').innerHTML=qs.map((_,i)=>{
+    const s=ST[cr][i];
+    let c='dot';
+    if(i===cq)c+=' cur';
+    if(s.graded)c+=s.sel===qs[i].ans?' ok':' no';
+    else if(s.sel!==null)c+=' sel';
+    return `<div class="${c}" onclick="jumpTo(${i})">${i+1}</div>`;
+  }).join('');
+}
+
+function renderQ(){
+  const q=DATA[cr][cq];
+  const s=ST[cr][cq];
+  document.getElementById('q-num').textContent=`Q${cq+1}`;
+  document.getElementById('q-topic').textContent=q.topic;
+  const db=document.getElementById('q-diff');
+  db.textContent=DIFF_LABEL[q.d];
+  db.className='diff '+DIFF_CLS[q.d];
+  document.getElementById('q-body').innerHTML=q.q;
+  document.getElementById('hint-box').textContent=q.hint;
+  document.getElementById('hint-box').classList.remove('show');
+  document.getElementById('hint-btn').textContent='💡 힌트 보기';
+
+  const optsEl=document.getElementById('opts');
+  optsEl.innerHTML=q.opts.map((o,i)=>{
+    let c='opt';
+    if(s.graded){
+      c+=' locked';
+      if(i===q.ans)c+=' g-correct';
+      else if(i===s.sel)c+=' g-wrong';
+    } else {
+      if(s.sel===i)c+=' selected';
+    }
+    return `<div class="${c}" onclick="selectOpt(${i})">
+      <span class="opt-lbl">${LBL[i]}</span>
+      <span class="opt-txt">${o}</span>
+    </div>`;
+  }).join('');
+
+  const gb=document.getElementById('grade-banner');
+  const eb=document.getElementById('exp-box');
+  if(s.graded){
+    const correct=s.sel===q.ans;
+    gb.className='grade-banner show '+(correct?'correct':'wrong');
+    gb.innerHTML=correct
+      ?'<span class="grade-icon">✅</span><span><strong>정답!</strong> 잘 풀었어요.</span>'
+      :'<span class="grade-icon">❌</span><span><strong>오답.</strong> 정답은 <strong>'+LBL[q.ans]+'</strong>입니다.</span>';
+    document.getElementById('exp-body').innerHTML=q.exp;
+    eb.classList.add('show');
+  } else {
+    gb.className='grade-banner';
+    eb.classList.remove('show');
+  }
+}
+
+function renderNav(){
+  const s=ST[cr][cq];
+  const allGraded=ST[cr].every(x=>x.graded);
+  document.getElementById('btn-prev').disabled=cq===0;
+  const gb=document.getElementById('btn-grade');
+  const nb=document.getElementById('btn-next');
+  gb.disabled=s.graded||s.sel===null;
+  if(s.graded){
+    gb.textContent='채점 완료 ✓';
+    gb.style.opacity='.45';
+  } else if(s.sel===null){
+    gb.textContent='답을 선택하세요';
+    gb.style.opacity='';
+  } else {
+    gb.textContent='채점하기 →';
+    gb.style.opacity='';
+  }
+  if(cq===11&&allGraded){
+    nb.textContent='결과 보기 →';
+    nb.className='btn btn-result';
+    nb.onclick=showScore;
+    nb.disabled=false;
+  } else {
+    nb.textContent='다음 →';
+    nb.className='btn btn-next';
+    nb.onclick=()=>move(1);
+    nb.disabled=cq===11;
+  }
+}
+
+function selectOpt(i){
+  const s=ST[cr][cq];
+  if(s.graded)return;
+  s.sel=i;
+  saveState();
+  renderAll();
+}
+
+function doGrade(){
+  const s=ST[cr][cq];
+  if(s.graded||s.sel===null)return;
+  s.graded=true;
+  saveState();
+  renderAll();
+}
+
+function toggleHint(){
+  const hb=document.getElementById('hint-box');
+  const btn=document.getElementById('hint-btn');
+  const showing=hb.classList.toggle('show');
+  btn.textContent=showing?'💡 힌트 숨기기':'💡 힌트 보기';
+}
+
+function move(dir){cq=Math.max(0,Math.min(11,cq+dir));renderAll();}
+function jumpTo(i){cq=i;renderAll();}
+
+function showScore(){
+  document.getElementById('quiz-view').style.display='none';
+  const ss=document.getElementById('score-screen');
+  ss.classList.add('show');
+  const qs=DATA[cr];
+  const ok=ST[cr].filter((s,i)=>s.sel===qs[i].ans).length;
+  const pct=Math.round(ok/12*100);
+  const grades=[
+    {s:92,g:'A+',c:'#1c6b3e'},{s:83,g:'A',c:'#1c6b3e'},
+    {s:75,g:'B+',c:'#1d6b5f'},{s:67,g:'B',c:'#1d6b5f'},
+    {s:58,g:'C+',c:'#b7892d'},{s:0,g:'C',c:'#a33d2d'}
+  ];
+  const {g,c}=grades.find(x=>pct>=x.s);
+  const sections=[
+    {name:'Greedy (스케줄링/Huffman)',idx:[0,1,2,3]},
+    {name:'Backtracking',idx:[4,5,6,7,8]},
+    {name:'Knapsack',idx:[9,10,11]}
+  ];
+  ss.innerHTML=`
+  <div class="score-hero">
+    <div class="score-grade" style="background:${c}22;color:${c};border:1.5px solid ${c}">${g}</div>
+    <div class="score-num" style="color:${c}">${ok} <span style="font-size:1.8rem;color:var(--muted)">/ 12</span></div>
+    <div class="score-sub">정답률 ${pct}% &nbsp;·&nbsp; 제${cr+1}회</div>
+    <div class="score-bar-wrap"><div class="score-bar-fill" style="width:${pct}%;background:${c}"></div></div>
+    <div class="section-scores">
+      ${sections.map(sec=>{
+        const secOk=sec.idx.filter(i=>ST[cr][i]&&ST[cr][i].sel===qs[i].ans).length;
+        const secCol=secOk===sec.idx.length?'#1c6b3e':secOk>0?'#1d6b5f':'#a33d2d';
+        return `<div class="sec-card">
+          <div class="sec-name">${sec.name}</div>
+          <div class="sec-val" style="color:${secCol}">${secOk}/${sec.idx.length}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+  <div class="score-actions">
+    <button class="btn-restart" onclick="restartRound()">🔄 다시 풀기</button>
+    <button class="btn-review" onclick="reviewMode()">📋 틀린 문제 복습</button>
+  </div>`;
+}
+
+function restartRound(){
+  ST[cr]=Array.from({length:12},()=>({sel:null,graded:false}));
+  cq=0;
+  saveState();
+  document.getElementById('score-screen').classList.remove('show');
+  document.getElementById('quiz-view').style.display='';
+  renderAll();
+}
+
+function reviewMode(){
+  const qs=DATA[cr];
+  const wrongIdx=ST[cr].map((s,i)=>s.sel!==qs[i].ans?i:-1).filter(i=>i>=0);
+  if(wrongIdx.length===0){alert('모든 문제를 맞혔습니다! 🎉');return;}
+  cq=wrongIdx[0];
+  document.getElementById('score-screen').classList.remove('show');
+  document.getElementById('quiz-view').style.display='';
+  renderAll();
+}
+
+function toggleSheet(){
+  const w=document.getElementById('sheet-wrap');
+  const btn=document.getElementById('sheet-arrow');
+  const s=w.classList.toggle('show');
+  btn.textContent=s?'▴':'▾';
+}
+
+function renderSheet(){
+  const labels=['제1회','제2회','제3회'];
+  document.getElementById('sheet-body').innerHTML=labels.map((l,ri)=>
+    `<tr><td>${l}</td>`+DATA[ri].map(q=>`<td>${LBL[q.ans]}</td>`).join('')+`</tr>`
+  ).join('');
+}
+
+window.onload=init;
+</script>
+</body>
+</html>
